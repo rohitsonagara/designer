@@ -1,0 +1,123 @@
+@use "variable" as vars;
+
+@mixin padding($pt:80px,$pb:80px){
+	padding-top:$pt;
+	padding-bottom: $pb;
+}
+@mixin flex($fl:flex,$g:20px,$jc:space-between){
+	display: $fl;
+	gap: $g;
+	justify-content: $jc;
+
+}
+@mixin small($ft:24px,$lh:26px,$po:relative ,$fm:'Raleway-SemiBold',$co:vars.$white){
+	 font-size: $ft;
+      line-height: $lh;
+       font-family:$fm;
+       position: $po;
+        text-transform:capitalize;
+        top: -20px;
+        color: $co;
+}
+@mixin text($fs:16px,$fl:22px,$colors:vars.$white,$fm:'Montserrat-Regular'){
+  font-size: $fs;
+  line-height:$fl;
+  color: $colors;
+  font-family: $fm;
+}
+
+@mixin content($p:absolute,$d:none,$align:center,$w:100%){
+  position: $p;
+  display: $d;
+   text-align: $align;       
+   width: $w;
+  
+}
+@mixin after($co:"",$t:0,$r:0,$l:0,$b:0,$po:absolute,){
+   content: $co;
+   top: $t;
+   right: $r;
+   left: $l;
+   bottom: $b;
+   position: $po;
+  
+}
+@mixin af($c:"",$di:block,$ma:10px auto 0,$bac:vars.$white,$h:3px,$w:30px){
+  content: $c;
+  display: $di;
+  margin: $ma;
+  background: $bac;
+  height: $h;
+  width: $w;
+}
+@mixin input($w:100%,$bg:vars.$bg-two,$color:vars.$dark,$hi:51px,$f:14px,$l:16px,$fm:"Raleway-Regular",$p:0 10px,$bo:none,$bt:2px solid vars.$border){
+  width: $w;
+  background: $bg;
+  color:$color;
+  height: $hi;
+  font-size: $f;
+  line-height: $l;
+  font-family: $fm;
+  padding: $p;
+  border: $bo;
+  border-bottom: $bt;
+}
+@mixin box($di:inline-block,$f:18px,$li:20px,$fm:"Raleway-Medium",$br:2px solid transparent,$bg: vars.$pink,$co: vars.$white,$pa:12px 30px){
+  display: $di;
+  font-size: $f;
+  line-height: $li;
+  font-family:$fm;
+  border: $br;
+  background: $bg;
+  color: $co;
+  padding: $pa;
+
+}
+@mixin table{
+	display: table;
+	height: 100%;
+	width: 100%;
+	table-layout: fixed;
+}
+
+@mixin wrap{
+	flex-wrap: wrap;
+}
+
+@mixin center{
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+
+/* Breakpoint sizes */
+$screen-st-max: 480px;
+$screen-xs-max: 639px;
+$screen-sm-max: 767px;
+$screen-md-max: 979px;
+$screen-lg-max: 1024px;
+$screen-xxs-max: 1080px;
+
+/* Create the mixin (usually in a separate .scss file) */
+@mixin breakpoint($media) {
+  @if $media == xs {
+    @media only screen and (max-width: $screen-xs-max) { @content; }
+  }
+  @else if $media == sm {
+    @media only screen and (max-width: $screen-sm-max) { @content; }
+  }
+  @else if $media == md {
+    @media only screen and (max-width: $screen-md-max) { @content; }
+  }
+  @else if $media == lg {
+    @media only screen and (max-width: $screen-lg-max) { @content; }
+  }
+
+  @else if $media == xxs {
+    @media only screen and (max-width: $screen-xxs-max) { @content; }
+  }
+  @else if $media == st {
+    @media only screen and (max-width: $screen-st-max) { @content; }
+  }
+}

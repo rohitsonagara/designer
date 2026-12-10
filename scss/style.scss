@@ -1,0 +1,1852 @@
+@use "variable" as vars;
+@use "mixin" as mix;
+
+@font-face {
+  font-family: "Raleway-Bold";
+  src: url("../font/Raleway-Bold.eot");
+  src: url("../font/Raleway-Bold.eot?#iefix") format("embedded-opentype"),
+    url("../font/Raleway-Bold.woff2") format("woff2"),
+    url("../font/Raleway-Bold.woff") format("woff"),
+    url("../font/Raleway-Bold.ttf") format("truetype"),
+    url("../font/Raleway-Bold.svg#Raleway-Bold") format("svg");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway-ExtraBold";
+  src: url("../font/Raleway-ExtraBold.eot");
+  src: url("../font/Raleway-ExtraBold.eot?#iefix") format("embedded-opentype"),
+    url("../font/Raleway-ExtraBold.woff2") format("woff2"),
+    url("../font/Raleway-ExtraBold.woff") format("woff"),
+    url("../font/Raleway-ExtraBold.ttf") format("truetype"),
+    url("../font/Raleway-ExtraBold.svg#Raleway-ExtraBold") format("svg");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway-Medium";
+  src: url("../font/Raleway-Medium.eot");
+  src: url("../font/Raleway-Medium.eot?#iefix") format("embedded-opentype"),
+    url("../font/Raleway-Medium.woff2") format("woff2"),
+    url("../font/Raleway-Medium.woff") format("woff"),
+    url("../font/Raleway-Medium.ttf") format("truetype"),
+    url("../font/Raleway-Medium.svg#Raleway-Medium") format("svg");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway-Regular";
+  src: url("../font/Raleway-Regular.eot");
+  src: url("../font/Raleway-Regular.eot?#iefix") format("embedded-opentype"),
+    url("../font/Raleway-Regular.woff2") format("woff2"),
+    url("../font/Raleway-Regular.woff") format("woff"),
+    url("../font/Raleway-Regular.ttf") format("truetype"),
+    url("../font/Raleway-Regular.svg#Raleway-Regular") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Raleway-SemiBold";
+  src: url("../font/Raleway-SemiBold.eot");
+  src: url("../font/Raleway-SemiBold.eot?#iefix") format("embedded-opentype"),
+    url("../font/Raleway-SemiBold.woff2") format("woff2"),
+    url("../font/Raleway-SemiBold.woff") format("woff"),
+    url("../font/Raleway-SemiBold.ttf") format("truetype"),
+    url("../font/Raleway-SemiBold.svg#Raleway-SemiBold") format("svg");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat-Regular";
+  src: url("../font/Montserrat-Regular.eot");
+  src: url("../font/Montserrat-Regular.eot?#iefix") format("embedded-opentype"),
+    url("../font/Montserrat-Regular.woff2") format("woff2"),
+    url("../font/Montserrat-Regular.woff") format("woff"),
+    url("../font/Montserrat-Regular.ttf") format("truetype"),
+    url("../font/Montserrat-Regular.svg#Montserrat-Regular") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat-SemiBold';
+    src: url('../font/Montserrat-SemiBold.eot');
+    src: url('../font/Montserrat-SemiBold.eot?#iefix') format('embedded-opentype'),
+        url('../font/Montserrat-SemiBold.woff2') format('woff2'),
+        url('../font/Montserrat-SemiBold.woff') format('woff'),
+        url('../font/Montserrat-SemiBold.ttf') format('truetype'),
+        url('../font/Montserrat-SemiBold.svg#Montserrat-SemiBold') format('svg');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+/*comman css start*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: vars.$bg-color;
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+.row {
+  max-width: 1170px;
+  margin: 0 auto;
+}
+.container {
+  float: left;
+  width: 100%;
+  height: 100%;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+.table {
+  display: table;
+  height: 100%;
+  width: 100%;
+  table-layout: fixed;
+}
+.table-cell {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+img {
+  max-width: 100%;
+}
+h1 {
+  @include mix.text($fs:64px,$fl:70px,$colors: vars.$pink,$fm:"Raleway-ExtraBold");
+  text-transform: capitalize;
+  margin-top: 8px;
+
+  @include mix.breakpoint(sm) {
+    font-size: 45px;
+  }
+
+  @include mix.breakpoint(st) {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+p {
+  @include mix.text;
+
+  @include mix.breakpoint(sm) {
+    font-size: 18px;
+    line-height: 30px;
+    text-align: center;
+  }
+  @include mix.breakpoint(st) {
+    font-size: 16px;
+  }
+}
+
+h2 {
+@include mix.text($fs:100px,$fl:102px,$colors:vars.$text,$fm:"Raleway-ExtraBold");
+  font-family: "Raleway-ExtraBold";
+ 
+  @include mix.breakpoint(xs) {
+    font-size: 70px;
+  }
+
+  @include mix.breakpoint(st) {
+    font-size: 45px;
+  }
+}
+input {
+  @include mix.input;
+}
+::placeholder {
+  font-size:14px;
+  line-height: 16px;
+  font-family: "Raleway-Regular";
+  text-transform: capitalize;
+}
+nav#menu {
+  display: none;
+}
+
+.mobile-menu {
+  a {
+    img {
+      &:last-child {
+        display: none;
+      }
+    }
+  }
+}
+.mm-wrapper--opened {
+  .mobile-menu {
+    a {
+      img {
+        &:last-child {
+          display: block;
+        }
+        &:first-child {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.mobile-menu {
+  display: block;
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  z-index: 99;
+}
+.mobile-menu a {
+  display: inline-block;
+  color: vars.$white;
+}
+.mobile-menu {
+  display: block;
+}
+.mm-wrapper--opened nav#menu {
+  display: block;
+  text-align: center;
+  --mm-color-text: vars.$white;
+  color: vars.$white;
+  font-size: 16px;
+  line-height: 18px;
+  font-family: "Raleway-Medium";
+  text-transform: capitalize;
+}
+.mm-panel--opened {
+  background: vars.$bg-color;
+}
+.mm-listitem {
+  a {
+    &:hover {
+      color: vars.$pink;
+    }
+  }
+  &:after {
+    border-color: vars.$white;
+    left: 0;
+  }
+}
+.mm-navbar {
+  background: vars.$bg-color;
+  color: vars.$white;
+  border-bottom: 1px solid vars.$white;
+
+  a {
+    Span {
+      font-size: 25px;
+    }
+  }
+}
+.mm-wrapper__blocker {
+  background: rgba(0, 0, 0, 0);
+}
+
+/*animation*/
+
+.animatable {
+  /* initially hide animatable objects */
+  visibility: hidden;
+
+  /* initially pause animatable objects their animations */
+  animation-play-state: paused;
+}
+
+/* show objects being animated */
+.animated {
+  visibility: visible;
+
+  animation-fill-mode: both;
+  animation-duration: 1s;
+  animation-play-state: running;
+}
+
+/*comman css end*/
+
+/*header section start*/
+
+header {
+ @include mix.padding(20px,20px);
+  border-top: 5px solid vars.$pink;
+
+  .mobile-menu {
+    display: none;
+    @include mix.breakpoint(sm) {
+      display: block;
+      position: absolute;
+      top: 40px;
+    }
+  }
+
+  .logo {
+    float: left;
+    width: 150px;
+
+    @include mix.breakpoint(md) {
+      width: 145px;
+    }
+
+    @include mix.breakpoint(sm) {
+      text-align: center;
+      width: 100%;
+    }
+
+    a {
+      display: inline-block;
+
+      img {
+        width: 150px;
+      }
+    }
+  }
+
+  .right {
+    float: right;
+    .flex {
+      display: flex;
+      margin-top: 25px;
+      align-items: center;
+
+      nav {
+        display: table-cell;
+        vertical-align: middle;
+        text-align: right;
+        margin-right: 10px;
+
+        @include mix.breakpoint(sm) {
+          display: none;
+        }
+
+        ul {
+          list-style: none;
+
+          li {
+            display: inline-block;
+            margin-left: 30px;
+
+            &:first-child {
+              margin-left: 0;
+            }
+
+            @include mix.breakpoint(md) {
+              margin-left: 5px;
+            }
+
+            a {
+              @include mix.text;
+              &:hover {
+                color: vars.$pink;
+              }
+            }
+          }
+        }
+      }
+
+      .icon {
+        display: table-cell;
+        vertical-align: middle;
+        text-align: right;
+        margin-left: 5px;
+        border-left: 2px solid vars.$white;
+        padding-left: 5px;
+        @include mix.breakpoint(sm) {
+          display: none;
+        }
+
+        a {
+          display: inline-block;
+          margin-left: 20px;
+
+          @include mix.breakpoint(md) {
+            margin-left: 10px;
+          }
+
+          &:first-child {
+            margin-left: 15px;
+          }
+
+          i {
+            font-size: 16px;
+            line-height: 18px;
+            color: vars.$white;
+
+            &:hover {
+              color: vars.$pink;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/*header section end*/
+
+/* banner-section start */
+
+.banner-section {
+  background: url(../image/banner.png) no-repeat top center;
+  background-size: cover;
+  height: 800px;
+  @include mix.breakpoint(lg){
+    height: 450px;
+  }
+
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+    height: auto;
+  }
+.height{
+  height: 100%;
+
+
+  .max {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+
+    @include mix.breakpoint(sm) {
+      margin: 0 auto;
+    }
+
+    Span {
+      @include mix.small($fm:"Raleway-Regular"); 
+      top: 0;
+    }
+
+    p {
+      @include mix.text(14px);
+      max-width: 760px;
+      margin: 15px auto 0;
+    }
+
+    .btn {
+      margin-top: 35px;
+
+      @include mix.breakpoint(st) {
+        margin-top: 20px;
+      }
+
+      a {
+        @include mix.box;
+        
+        &:last-child {
+          @include mix.box($bg:transparent,$br:2px solid vars.$white);
+          margin-left: 30px;
+
+          @include mix.breakpoint(st) {
+            margin-left: 0;
+            margin-top: 20px;
+          }
+
+          &:hover {
+            background: vars.$pink;
+            border: 2px solid transparent;
+          }
+        }
+        &:hover {
+          background: transparent;
+          border: 2px solid vars.$white;
+        }
+      }
+    }
+  }
+
+}
+  
+}
+/*banner-sectrion end*/
+
+/*section-two start*/
+
+.section-two {
+@include mix.padding;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px,60px);
+  }
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+
+  .flex {
+    @include mix.flex($g:100px);
+     @include mix.breakpoint(lg){
+      @include mix.flex($g:20px);
+     }
+
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+    }
+
+    .img-side {
+      width: 49%;
+      border: 40px solid vars.$bg-color;
+      margin-top: -235px;
+
+      @include mix.breakpoint(lg) {
+          border: 30px solid vars.$bg-color;
+        margin-top: -128px;
+      }
+      @include mix.breakpoint(md) {
+        margin-top: 0;
+        border: 0;
+      }
+
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+        border: 0px solid vars.$bg-color;
+      }
+
+      img {
+        width: 100%;
+      }
+    }
+
+    .text-side {
+      width: 51%;
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+      }
+
+      h2 {
+        @include mix.text($fs:30px,$fl:40px,$fm:"Raleway-SemiBold");
+        max-width: 307px;
+        margin: 0 0 auto 0;
+
+        @include mix.breakpoint(sm) {
+          max-width: none;
+          margin: 0 auto;
+          text-align: center;
+        }
+      }
+
+      p {
+        @include mix.text(14px);
+
+        margin-top: 20px;
+        max-width: 583px;
+        width: 100%;
+        &:first-child {
+          margin-top: 15px;
+        }
+
+        Span {
+          color: vars.$pink;
+           font-family: 'Montserrat-SemiBold';
+        }
+      }
+
+      .down {
+        margin-top: 60px;
+
+        @include mix.breakpoint(md) {
+          margin-top: 25px;
+        }
+
+        .flex {
+          @include mix.flex($g:0);
+          align-items: center;
+          margin-top: 35px;
+
+          &:first-child {
+            margin-top: 0;
+          }
+
+          h3 {
+             @include mix.text($fs:16px,$fl:20px,$fm:"Raleway-SemiBold",);
+
+            @include mix.breakpoint(md) {
+              font-size: 15px;
+            }
+            @include mix.breakpoint(sm){
+              font-size: 20px;
+            }
+          }
+
+          .border {
+            background: vars.$bg-color;
+            width: 63%;
+            height: 8px;
+            position: relative;
+            border: 1px solid vars.$white;
+
+            @include mix.breakpoint(sm) {
+              width: 100%;
+              margin-top: 15px;
+            }
+
+            Span {
+              position: absolute;
+              height: 8px;
+              background: vars.$white;
+
+              &:last-child {
+                .br {
+                  height: 18px;
+                  width: 18px;
+                  background: vars.$white;
+                  border-radius: 100%;
+                  position: absolute;
+                  right: -3%;
+                  bottom: -11%;
+                  transform: translate(3%, 12%);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/*section-two end*/
+
+/*section-three start*/
+
+.section-three {
+  @include mix.padding;
+  background: vars.$bg-two;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 60px);
+  }
+
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+
+  .text {
+    max-width: 550px;
+    margin: 0 0 auto 0;
+
+    @include mix.breakpoint(sm) {
+      @include mix.center;
+    }
+    span {
+      @include mix.small;
+      color: vars.$white;
+    }
+
+    p {
+      margin-top: 5px;
+    }
+  }
+
+  .flex {
+    @include mix.flex($g:30px);
+    margin-top: 60px;
+    @include mix.breakpoint(lg) {
+      margin-top: 40px;
+    }
+    &:last-child {
+      margin-top: 30px;
+    }
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+      margin-top: 20px;
+    }
+
+
+    .box {
+      width: 50%;
+      background: vars.$bg-color;
+      padding: 48px 45px;
+      transition: 0.3s;
+
+      &:hover {
+        background: vars.$pink;
+
+        i {
+          color: vars.$pink;
+          transition: 0.3s;
+        }
+      }
+      @include mix.breakpoint(lg){
+        padding: 25px 30px;
+      }
+      @include mix.breakpoint(sm) {
+        width: 100%;
+      }
+
+       @include mix.breakpoint(xs){
+        padding: 20px 25px;
+       }
+
+      .ft-box {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+
+        @include mix.breakpoint(xs) {
+          gap: 10px;
+        }
+         @include mix.breakpoint(st) {
+         flex-wrap: wrap;
+
+        }
+
+        a {
+          background: vars.$white;
+          border-radius: 100%;
+          padding: 20px;
+          display: inline-block;
+
+          @include mix.breakpoint(st) {
+            margin: 0 auto;
+          }
+
+          i {
+            font-size: 30px;
+            line-height: 32px;
+          }
+        }
+
+        h3 {
+           @include mix.text($fs:18px,$fl:20px,$fm:"Raleway-SemiBold",);
+          text-transform: capitalize;
+
+          @include mix.breakpoint(st) {
+            text-align: center;
+          }
+        }
+        p {
+          @include mix.text(14px);
+          max-width: 334px;
+          margin: 15px auto 0;
+          @include mix.breakpoint(sm) {
+            max-width: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+/*section-three end*/
+
+/*section-four start*/
+
+.section-four {
+  @include mix.padding;
+  overflow: hidden;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 60px);
+  }
+
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+
+  .center {
+    
+    text-align: center;
+
+    span {
+      @include mix.small;
+      color: vars.$white;
+
+    }
+    p {
+      max-width: 530px;
+    margin: 0 auto;
+      margin-top: 5px;
+    }
+
+    .tabs {
+      margin-top: 70px;
+
+      @include mix.breakpoint(sm) {
+        margin-top: 20px;
+      }
+      ul {
+        list-style: none;
+        @include mix.breakpoint(st){
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+        }
+
+        li {
+          display: inline-block;
+          margin-left: 30px;
+
+
+
+          &:first-child {
+            margin-left: 0;
+          }
+          @include mix.breakpoint(sm){
+            margin-left: 0;
+          }
+
+          a {
+            @include mix.box($di:inline-block,$f:24px,$li:26px,$fm:"Raleway-Regular",$br:2px solid transparent,$bg: vars.$pink,$co: vars.$white,$pa:25px 88px);
+         
+            &:hover {
+              background: vars.$sm;
+            }
+
+            &:last-child {
+              background: vars.$sm;
+
+              @include mix.breakpoint(sm) {
+                margin-left: 0;
+                margin-top: 20px;
+              }
+               @include mix.breakpoint(st) {
+        padding: 20px 25px;
+        font-size: 20px;
+        line-height: 22px;
+        }
+
+              &:hover {
+                background: vars.$pink;
+              }
+            }
+            @include mix.breakpoint(lg){
+              padding: 20px 50px;
+            }
+          }
+
+          &.active{
+          a{
+             background: vars.$pink; 
+          }
+        }
+        }
+      }
+    }
+  }
+
+  .flex {
+    @include mix.flex($g:30px,$jc:center);
+    margin-top: 60px;
+
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+      margin-top: 30px;
+    }
+
+    .bx {
+      background: vars.$bg-two;
+      padding: 50px 30px;
+      text-align: center;
+      transition: 0.3s;
+
+      &:hover {
+        background: vars.$pink;
+
+        i {
+          color: vars.$white;
+          transition: 0.3s;
+        }
+      }
+
+      @include mix.breakpoint(lg) {
+        padding: 25px 20px;
+      }
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+      }
+
+      a {
+        display: inline-block;
+        i {
+          font-size: 42px;
+          line-height: 44px;
+          color: vars.$pink;
+        }
+      }
+
+      h3 {
+        font-size: 24px;
+        line-height: 26px;
+        color: vars.$white;
+        font-family: "Raleway-SemiBold";
+        text-transform: capitalize;
+        margin-top: 14px;
+
+        @include mix.breakpoint(xxs) {
+          font-size: 21px;
+        }
+        @include mix.breakpoint(md) {
+          font-size: 17px;
+        }
+      }
+      h4 {
+        font-size: 18px;
+        line-height: 20px;
+        color: vars.$white;
+        font-family: "Raleway-Regular";
+        margin-top: 13px;
+
+        @include mix.breakpoint(xxs) {
+          font-size: 16px;
+        }
+      }
+      p {
+        @include mix.text(14px);
+        max-width: 290px;
+        margin: 13px auto 0;
+
+        @include mix.breakpoint(sm) {
+          max-width: none;
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+/*section-four end*/
+
+/*secrtion-five start*/
+
+.section-five {
+  @include mix.padding(90px,130px);
+  background: vars.$pink;
+  position: relative;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 60px);
+  }
+
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+  .row{
+    position: relative;
+    z-index: 2;
+
+
+  h2{
+    @include mix.small($ft:250px,$lh:252px,$po:absolute ,$fm:'Raleway-ExtraBold',$co:vars.$pink);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: -1;
+    color: vars.$bg-pink;
+    text-transform: capitalize;
+
+    @include mix.breakpoint(md){
+     font-size: 190px;
+     line-height: 192px;
+    }
+    @include mix.breakpoint(sm){
+     font-size: 150px;
+     line-height: 152px;
+    }
+    @include mix.breakpoint(xs) {
+           font-size: 120px;
+           line-height: 122px;
+          }
+           @include mix.breakpoint(st) {
+          font-size: 80px;
+          line-height: 82px;
+        }
+  }
+
+  .caunt {
+    @include mix.flex;
+    margin-top: 60px;
+
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+      margin-top: 0px;
+      gap: 0px;
+    }
+
+    .box {
+      width: 25%;
+      text-align: center;
+      border-left: 1px solid vars.$white;
+
+      &:first-child {
+        border-left: transparent;
+      }
+
+      span {
+        @include mix.small($ft:40px,$lh:42px,$fm:'Raleway-SemiBold');
+        top: 0;
+        
+      }
+      p {
+        @include mix.text(20px, 22px, $fm: "Raleway-Regular");
+        margin-top: 10px;
+
+        @include mix.breakpoint(md) {
+          font-size: 18px;
+        }
+      }
+
+      @include mix.breakpoint(sm) {
+        width: 50%;
+        margin-top: 15px;
+        &:nth-child(3){
+           border: transparent;
+        }
+       
+      }
+    }
+  }
+}
+}
+/*section-five end*/
+
+/*section-six start*/
+
+.section-six {
+  @include mix.padding;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 60px);
+  }
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+  .text {
+    max-width: 550px;
+    margin: 0 0 auto 0;
+
+    @include mix.breakpoint(sm) {
+      @include mix.center;
+    }
+    span {
+      @include mix.small;
+      color: vars.$white;
+    }
+    p {
+      margin-top: 5px;
+    }
+  }
+
+  .flex {
+    @include mix.flex;
+    margin-top: 60px;
+
+    @include mix.breakpoint(md) {
+      margin-top: 40px;
+    }
+
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+    }
+
+    .service {
+      width: auto;
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+        text-align: center;
+      }
+
+      ul {
+        list-style: none;
+
+        li {
+          display: block;
+          margin-top: 25px;
+          color: #fff;
+
+          &:first-child {
+            margin-top: 0;
+          }
+          &.current{
+            color: red;
+          }
+         
+          @include mix.breakpoint(sm) {
+            float: left;
+            width: 33.33%;
+            text-align: center;
+            margin-top: 10px;
+          }
+           @include mix.breakpoint(st){
+            width: 50%;
+           }
+        a {
+          @include mix.text($fm: "Raleway-Medium");
+
+          &:hover {
+            color: vars.$pink;
+          }
+
+          @include mix.breakpoint(sm) {
+            font-size: 20px;
+            line-height: 22px;
+          }
+          @include mix.breakpoint(xs) {
+            font-size: 16px;
+           
+          }
+           @include mix.breakpoint(st){
+            font-size: 15px;
+           }
+        }
+        &.active{
+          a{
+             color: vars.$pink; 
+          }
+        }
+
+         }
+      }
+    }
+
+    .img-box {
+    
+      @include mix.breakpoint(sm) {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      img {
+        width: 100%;
+      }
+
+      .fx {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 20px;
+        @include mix.breakpoint(st) {
+           flex-wrap: wrap;
+           align-items: normal;
+           justify-content: normal;
+          }
+
+        .img-one {
+          position: relative;
+          transition: 0.3s;
+          line-height: 1px;
+
+
+          &:hover {
+            .img-content {
+              display: block;
+              transition: 0.90s;
+              z-index: 1;
+            }
+             &:after{
+              @include mix.after;
+              background: rgba(46, 53, 61, 0.9);
+            }
+          }
+
+          .img-content {
+             @include mix.content;
+             top: 50%;
+             left: 50%;
+             transform: translate(-50%,-50%);
+
+            h3 {
+              @include mix.small($fm:"Raleway-Regular");
+
+              &:after{
+              @include mix.af;
+             }
+
+            }
+            p {
+              @include mix.text($fs:18px,$fl:20px,$fm:"Raleway-Regular");
+            }
+          }
+        }
+        .img-two{
+          @include mix.breakpoint(xs) {
+           display: flex;
+           gap: 20px;
+          }
+           .im {
+          margin-top: 20px;
+          line-height: 1px;
+           position: relative;
+
+          &:first-child {
+            margin-top: 0;
+           
+          }
+          @include mix.breakpoint(xs) {
+           margin-top: 0;
+          }
+         &:hover{
+            .img-content {
+              display: block;
+              transition: 0.90s;
+              z-index: 1;
+            }
+             &:after{
+              @include mix.after;
+              background: rgba(46, 53, 61, 0.9);
+            }
+          }
+        .img-content{
+            @include mix.content;
+            top: 63%;
+             left: 50%;
+             transform: translate(-50%,-63%);
+
+
+         }
+          h3{
+             @include mix.small($fm:"Raleway-Regular");
+
+             &:after{
+              @include mix.af;
+             }
+          }
+          p{
+             @include mix.text($fs:18px,$fl:20px,$fm:"Raleway-Regular");
+          }
+        }
+        }
+       
+      }
+      .bt {
+        text-align: center;
+        margin-top: 30px;
+
+        a {
+          @include mix.box($di:inline-block,$f:18px,$li:20px,$fm:"Raleway-Medium",$br:2px solid transparent,$bg: vars.$pink,$co: vars.$white,$pa:16px 40px);
+          text-transform: capitalize;
+
+          &:hover {
+            background: vars.$white;
+            color: vars.$black;
+            transition: 0.3s;
+          }
+        }
+      }
+    }
+  }
+}
+
+/*section-six end*/
+
+/* section-seven start */
+
+.section-seven {
+  @include mix.padding($pb:360px);
+  background: vars.$bg-two;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 195px);
+  }
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 125px);
+  }
+
+  .middle {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto;
+
+    span {
+      @include mix.small;
+      color: vars.$white;
+    }
+    p {
+      max-width: 550px;
+      margin: 0 auto;
+    }
+  }
+
+  .outer {
+   position: relative;
+   height: 100%;
+    img {
+      width: auto;
+    }
+
+    .po{
+
+      
+    }
+
+    .item {
+      img {
+        margin: 30px auto 0;
+      }
+    }
+
+    .title {
+      margin-top: 30px;
+      text-align: center;
+      p {
+        max-width: 750px;
+        margin: 0 auto;
+        &:last-child {
+        }
+      }
+      h3 {
+        @include mix.small($ft:24px,$lh:26px,$po:inherits ,$fm:'Raleway-Medium');
+        text-transform: uppercase;
+        margin-top: 30px;
+      }
+    }
+
+    .slick-next{
+background: url(../image/right-arrow.png) top center;
+      height: 26px;
+      width: 16px;
+      text-indent: -9999em;
+      border: 0;
+      position: absolute;
+      top: 77%;
+      right: 25%;
+      transform: translate(-25%,-77%);
+
+        @include mix.breakpoint(st){
+       top: 88%;
+       right: 5%;
+        transform: translate(-5%, -88%);
+      }
+    }
+    .slick-prev{
+      background: url(../image/left-arrow.png) top center;
+      height: 26px;
+      width: 16px;
+      text-indent: -9999em;
+      border: 0;
+      position: absolute;
+      top: 77%;
+      right: 70%;
+      transform: translate(-70%,-77%);
+
+       @include mix.breakpoint(st){
+       top: 88%;
+       right: 85%;
+        transform: translate(-85%, -88%);
+      }
+
+    }
+
+    
+      ul{
+        position: relative;
+        list-style: none;
+      
+          li{  
+           &:nth-child(1){
+             background:url(../image/slide-1.png) top center;
+          width: 80px;
+          height: 80px;
+          position: absolute;
+    transform: translate(200px, 17px);
+
+    @include mix.breakpoint(xxs){
+     transform:translate(113px, 17px);
+    }
+     @include mix.breakpoint(md){
+      transform:translate(40px, 17px);
+
+     }
+       @include mix.breakpoint(xs){
+        
+        transform: translate(0px, 41px);
+      }
+
+           }
+         
+
+          &:nth-child(2){
+             background:url(../image/slide-2.png) top center;
+          width: 100px;
+          height: 100px;
+             position: absolute;
+        transform: translate(354px, 105px);
+        @include mix.breakpoint(xxs){
+           transform: translate(250px, 105px);
+        }
+        @include mix.breakpoint(md){
+      transform:translate(150px, 17px);
+    }
+      @include mix.breakpoint(st){
+        transform: translate(91px, 17px);
+      }
+          }
+           &:nth-child(3){
+           background:url(../image/slide-3.png) top center;
+          width: 119px;
+          height: 119px;
+          position: absolute;
+       transform: translate(552px, 140px);    
+       @include mix.breakpoint(xxs){
+        transform:translate(444px, 140px);
+       }
+       @include mix.breakpoint(md){
+      transform:translate(320px, 17px);
+    }
+    @include mix.breakpoint(sm){
+      transform: translate(285px, 17px) ;
+    }
+      @include mix.breakpoint(st){
+        transform: translate(191px, 17px);
+      }
+
+          }
+             &:nth-child(4){
+           background:url(../image/slide-4.png) top center;
+          width: 100px;
+          height: 100px;
+             position: absolute;
+        transform: translate(755px, 89px);
+
+        @include mix.breakpoint(xxs){
+          transform: translate(656px, 89px);
+        }
+        @include mix.breakpoint(md){
+      transform:translate(474PX, 25px);
+
+      }
+      @include mix.breakpoint(sm){
+        transform:translate(430px, 17px);
+      }
+      @include mix.breakpoint(xs){
+        display: none;
+        transform: translate(0, 0);
+      }
+    }
+            &:nth-child(5){
+         background:url(../image/slide-5.png) top center;
+          width: 80px;
+          height: 80px;
+          position: absolute;
+       transform: translate(898px, -16px);
+
+       @include mix.breakpoint(xxs){
+         transform: translate(790px, -16px);
+       }
+       @include mix.breakpoint(md){
+      transform:translate(590px, -4px);
+      }
+      @include mix.breakpoint(sm){
+        display: none;
+        transform: translate(0, 0);
+      }
+  
+  }
+  button{
+    display: none;
+  }
+
+}
+}
+}
+}
+
+
+/*section-seven end*/
+
+/*section-eight start*/
+.section-eight {
+  @include mix.padding;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 60px);
+  }
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+  .right {
+    max-width: 525px;
+    margin: 0 0 auto;
+    @include mix.breakpoint(sm) {
+      @include mix.center;
+    }
+
+    span {
+      @include mix.small;
+      color: vars.$white;
+    }
+    P {
+    }
+  }
+
+  .flex {
+    @include mix.flex($g:30px);
+    margin-top: 60px;
+
+     @include mix.breakpoint(lg){
+       @include mix.flex($g:20px);
+
+     }
+
+    @include mix.breakpoint(md) {
+      margin-top: 30px;
+    }
+
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+    }
+
+    .sm-box {
+      width: 33.33%;
+       
+
+       &:hover{
+        box-shadow: 0 15px 22px vars.$sh;
+        transition: 0.3s;
+       }
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+      }
+
+      img {
+        width: 100%;
+      }
+
+      .sm-content {
+        background: vars.$bg-two;
+        padding: 25px 30px;
+
+        h3 {
+          @include mix.small($lh:34px,$po:inherit);
+          max-width: 298px;
+          margin: 0 0 auto;
+
+          @include mix.breakpoint(xxs) {
+            font-size: 22px;
+          }
+          @include mix.breakpoint(lg) {
+            font-size: 19px;
+            line-height: 28px;
+          }
+
+          @include mix.breakpoint(sm) {
+            max-width: none;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 22px;
+          }
+
+          @include mix.breakpoint(xs) {
+            font-size: 17px;
+          }
+        }
+        p {
+          @include mix.text(14px);
+          max-width: 315px;
+          margin: 18px 0 auto 0;
+
+          @include mix.breakpoint(sm) {
+            max-width: none;
+          }
+        }
+        .media {
+          margin-top: 30px;
+          .ft-two {
+            display: flex;
+            justify-content: space-between;
+
+            .sm {
+              text-align: left;
+              a {
+              @include mix.box($di:inline-block,$f:18px,$li:20px,$fm:"Raleway-Medium",$br:2px solid transparent,$bg: transparent,$co: vars.$white,$pa:0);
+            
+
+                &:hover {
+                  color: vars.$pink;
+                }
+              }
+            }
+            .social {
+              text-align: right;
+
+              
+
+              a {
+                display: inline-block;
+                margin-left: 20px;
+
+                &:first-child {
+                margin-left: 0;
+              }
+
+                i {
+                  color: vars.$white;
+                  font-size:18px;
+                  line-height: 20px;
+                  transition: 0.3s;
+
+                  &:hover {
+                    color: vars.$pink;
+
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/*section-eight end*/
+
+/*section-nine start*/
+
+.section-nine {
+  @include mix.padding;
+  background: vars.$bg-two;
+
+  @include mix.breakpoint(lg) {
+    @include mix.padding(60px, 60px);
+  }
+
+  @include mix.breakpoint(sm) {
+    @include mix.padding(40px, 40px);
+  }
+  .midd {
+    max-width: 550px;
+    text-align: center;
+    margin: 0 auto;
+    span {
+      @include mix.small;
+      color: vars.$white;
+    }
+    p {
+      font-size: 16px;
+    }
+  }
+  .flex {
+    @include mix.flex;
+    margin-top: 60px;
+
+    @include mix.breakpoint(md) {
+      margin-top: 40px;
+    }
+
+    @include mix.breakpoint(sm) {
+      @include mix.wrap;
+    }
+
+    .info {
+      width: 30%;
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+        text-align: center;
+      }
+
+      h3{
+
+      @include mix.text($fs:16px,$fl:22px,$colors:vars.$white,$fm:'Raleway-Medium');
+      
+
+        @include mix.breakpoint(sm) {
+          font-size: 22px;
+          line-height: 25px;
+        }
+      }
+      p {
+        @include mix.text($fs:24px,$fl:26px,$colors:vars.$pink,$fm:'Raleway-ExtraBold');
+        margin-top: 15px;
+        
+        @include mix.breakpoint(md) {
+          font-size: 20px;
+        }
+      }
+      a {
+        @include mix.box($di:inline-block,$f:14px,$li:16px,$fm:"Raleway-Regular",$br:2px solid transparent,$bg: transparent,$co: vars.$white,$pa:0);
+        margin-top: 20px;
+
+        @include mix.breakpoint(sm) {
+          font-size: 18px;
+          line-height: 20px;
+        }
+
+        &:hover {
+          color: vars.$pink;
+        }
+      }
+      span {
+        @include mix.text($fs:14px,$fl:24px,$colors:vars.$white,$fm:'Raleway-Regular');
+        display: block;
+        max-width: 289px;
+        margin: 20px 0 auto 0;
+
+        @include mix.breakpoint(sm) {
+          max-width: none;
+          font-size: 20px;
+        }
+      }
+    }
+
+    .form {
+      width: 70%;
+
+      @include mix.breakpoint(sm) {
+        width: 100%;
+      }
+
+      .small-fx {
+   display: flex;
+   gap: 20px;
+
+        @include mix.breakpoint(st) {
+          display: flex;
+          flex-wrap: wrap;
+        }
+
+        .name {
+          width: 50%;
+          margin: 0 0 auto;
+          @include mix.breakpoint(st) {
+            width: 100%;
+          }
+
+          input[type="text"] {
+          }
+        }
+        .email {
+          @extend .name;
+
+          input[type="email"] {
+            @include mix.breakpoint(st) {
+              margin-left: 0;
+            }
+          }
+        }
+      }
+      .msg {
+        max-width: 840px;
+        margin-top: 20px;
+
+        textarea {
+         @include mix.input($w:100%,$bg:vars.$bg-two,$color:vars.$dark,$hi:130px,$f:14px,$l:16px,$fm:"Raleway-Regular",$p:0 10px,$bo:none,$bt:2px solid vars.$border);
+          resize: none;
+        }
+      }
+      .submit {
+        text-align: left;
+        max-width: 200px;
+        margin: 25px 0 auto 0;
+
+        @include mix.breakpoint(sm) {
+          margin: 25px auto 0;
+        }
+
+        input[type="submit"] {
+          background: vars.$pink;
+          color: vars.$white;
+          padding: 16px 33px;
+          font-size: 18px;
+          line-height: 20px;
+          text-transform: capitalize;
+          font-family: "Raleway-Medium";
+          cursor: pointer;
+          border: 0;
+          transition: 0.3s;
+
+          &:hover {
+            background: vars.$white;
+            color: vars.$black;
+          }
+        }
+      }
+    }
+  }
+}
+/*section-nine end*/
+
+.last {
+  @include mix.padding(40px,40px);
+  background: vars.$bg-color;
+
+  p {
+    @include mix.text($fs:18px,$fl:20px,$colors:vars.$white,$fm:'Raleway-Regular');
+    float: left;
+    text-transform: capitalize;
+
+    @include mix.breakpoint(xs) {
+      width: 100%;
+    }
+
+    span {
+      color: vars.$pink;
+      display: inline-block;
+       font-family: "Raleway-SemiBold";
+    }
+  }
+  .ico {
+    float: right;
+
+    @include mix.breakpoint(xs) {
+      float: none;
+      text-align: center;
+    }
+
+    a {
+      display: inline-block;
+      margin-left: 23px;
+
+      &:first-child{
+        margin-left: 0;
+      }
+
+      @include mix.breakpoint(xs) {
+        margin-top: 20px;
+      }
+
+      &:first-child {
+        margin-left: 0;
+      }
+
+      i {
+        font-size: 18px;
+        line-height: 20px;
+        color: vars.$white;
+
+        @include mix.breakpoint(xs) {
+          font-size: 20px;
+          line-height: 22px;
+        }
+
+        &:hover {
+          color: vars.$pink;
+        }
+      }
+    }
+  }
+}
