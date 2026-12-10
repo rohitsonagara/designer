@@ -1,3 +1,4 @@
+// caunter
 var counted = 0;
 $(window).scroll(function() {
 
@@ -66,6 +67,7 @@ $('#tabs-nav li').click(function(){
   return false;
 });
 
+// menu
 
  document.addEventListener(
                 "DOMContentLoaded", () => {

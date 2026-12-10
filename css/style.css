@@ -1393,19 +1393,19 @@ header .right .flex .icon a i:hover {
 /* section-seven start */
 .section-seven {
   padding-top: 80px;
-  padding-bottom: 80px;
+  padding-bottom: 360px;
   background: #0a121f;
 }
 @media only screen and (max-width: 1024px) {
   .section-seven {
     padding-top: 60px;
-    padding-bottom: 60px;
+    padding-bottom: 195px;
   }
 }
 @media only screen and (max-width: 767px) {
   .section-seven {
     padding-top: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 125px;
   }
 }
 .section-seven .middle {
@@ -1456,161 +1456,169 @@ header .right .flex .icon a i:hover {
   text-transform: uppercase;
   margin-top: 30px;
 }
-.section-seven .outer .owl-nav .owl-prev {
-  background: url(../image/left-arrow.png) no-repeat center left;
-  height: 50px;
-  width: 50px;
+.section-seven .outer .slick-next {
+  background: url(../image/right-arrow.png) top center;
+  height: 26px;
+  width: 16px;
+  text-indent: -9999em;
+  border: 0;
   position: absolute;
-  top: 81%;
-  left: 36%;
-  transform: translate(-36%, -81%);
-}
-@media only screen and (max-width: 767px) {
-  .section-seven .outer .owl-nav .owl-prev {
-    top: 90%;
-    left: 20%;
-    transform: translate(-20%, -90%);
-  }
-}
-.section-seven .outer .owl-nav .owl-next {
-  background: url(../image/right-arrow.png) no-repeat center left;
-  height: 50px;
-  width: 50px;
-  position: absolute;
-  top: 80%;
-  right: 30%;
-  transform: translate(-30%, -80%);
-}
-@media only screen and (max-width: 767px) {
-  .section-seven .outer .owl-nav .owl-next {
-    right: 20%;
-    transform: translate(-20%, -80%);
-  }
+  top: 77%;
+  right: 25%;
+  transform: translate(-25%, -77%);
 }
 @media only screen and (max-width: 480px) {
-  .section-seven .outer .owl-nav .owl-next {
+  .section-seven .outer .slick-next {
     top: 88%;
-    right: 0%;
-    transform: translate(0, -88%);
+    right: 5%;
+    transform: translate(-5%, -88%);
   }
 }
-.section-seven .outer #thumbs .owl-stage {
-  height: 350px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
+.section-seven .outer .slick-prev {
+  background: url(../image/left-arrow.png) top center;
+  height: 26px;
+  width: 16px;
+  text-indent: -9999em;
+  border: 0;
+  position: absolute;
+  top: 77%;
+  right: 70%;
+  transform: translate(-70%, -77%);
 }
-@media only screen and (max-width: 767px) {
-  .section-seven .outer #thumbs .owl-stage {
-    height: 150px;
-    justify-content: normal;
-    align-items: normal;
-    margin-top: 55px;
+@media only screen and (max-width: 480px) {
+  .section-seven .outer .slick-prev {
+    top: 88%;
+    right: 85%;
+    transform: translate(-85%, -88%);
+  }
+}
+.section-seven .outer ul {
+  position: relative;
+  list-style: none;
+}
+.section-seven .outer ul li:nth-child(1) {
+  background: url(../image/slide-1.png) top center;
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  transform: translate(200px, 17px);
+}
+@media only screen and (max-width: 1080px) {
+  .section-seven .outer ul li:nth-child(1) {
+    transform: translate(113px, 17px);
+  }
+}
+@media only screen and (max-width: 979px) {
+  .section-seven .outer ul li:nth-child(1) {
+    transform: translate(40px, 17px);
+  }
+}
+@media only screen and (max-width: 639px) {
+  .section-seven .outer ul li:nth-child(1) {
+    transform: translate(0px, 41px);
+  }
+}
+.section-seven .outer ul li:nth-child(2) {
+  background: url(../image/slide-2.png) top center;
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  transform: translate(354px, 105px);
+}
+@media only screen and (max-width: 1080px) {
+  .section-seven .outer ul li:nth-child(2) {
+    transform: translate(250px, 105px);
+  }
+}
+@media only screen and (max-width: 979px) {
+  .section-seven .outer ul li:nth-child(2) {
+    transform: translate(150px, 17px);
   }
 }
 @media only screen and (max-width: 480px) {
-  .section-seven .outer #thumbs .owl-stage {
-    margin-top: 0;
-    height: auto;
+  .section-seven .outer ul li:nth-child(2) {
+    transform: translate(91px, 17px);
   }
 }
-.section-seven .outer #thumbs .slide-one {
+.section-seven .outer ul li:nth-child(3) {
+  background: url(../image/slide-3.png) top center;
+  width: 119px;
+  height: 119px;
   position: absolute;
-  transform: translate(149px, -177px);
+  transform: translate(552px, 140px);
 }
-@media only screen and (max-width: 979px) {
-  .section-seven .outer #thumbs .slide-one {
-    transform: translate(49px, -173px);
-  }
-}
-@media only screen and (max-width: 639px) {
-  .section-seven .outer #thumbs .slide-one {
-    position: static;
-    transform: translate(0, 0);
-  }
-}
-.section-seven .outer #thumbs .slide-two {
-  position: absolute;
-  transform: translate(-8px, -66px);
-}
-@media only screen and (max-width: 1024px) {
-  .section-seven .outer #thumbs .slide-two {
-    transform: translate(0px, -53px);
+@media only screen and (max-width: 1080px) {
+  .section-seven .outer ul li:nth-child(3) {
+    transform: translate(444px, 140px);
   }
 }
 @media only screen and (max-width: 979px) {
-  .section-seven .outer #thumbs .slide-two {
-    transform: translate(-49px, -87px);
+  .section-seven .outer ul li:nth-child(3) {
+    transform: translate(320px, 17px);
   }
 }
-@media only screen and (max-width: 639px) {
-  .section-seven .outer #thumbs .slide-two {
-    position: static;
-    transform: translate(0, 0);
+@media only screen and (max-width: 767px) {
+  .section-seven .outer ul li:nth-child(3) {
+    transform: translate(285px, 17px);
   }
 }
-.section-seven .outer #thumbs .slide-three {
+@media only screen and (max-width: 480px) {
+  .section-seven .outer ul li:nth-child(3) {
+    transform: translate(191px, 17px);
+  }
+}
+.section-seven .outer ul li:nth-child(4) {
+  background: url(../image/slide-4.png) top center;
+  width: 100px;
+  height: 100px;
   position: absolute;
-  transform: translate(-62px, -60px);
+  transform: translate(755px, 89px);
 }
-@media only screen and (max-width: 1024px) {
-  .section-seven .outer #thumbs .slide-three {
-    transform: translate(-42px, -20px);
+@media only screen and (max-width: 1080px) {
+  .section-seven .outer ul li:nth-child(4) {
+    transform: translate(656px, 89px);
   }
 }
 @media only screen and (max-width: 979px) {
-  .section-seven .outer #thumbs .slide-three {
-    transform: translate(-67px, -52px);
+  .section-seven .outer ul li:nth-child(4) {
+    transform: translate(474PX, 25px);
+  }
+}
+@media only screen and (max-width: 767px) {
+  .section-seven .outer ul li:nth-child(4) {
+    transform: translate(430px, 17px);
   }
 }
 @media only screen and (max-width: 639px) {
-  .section-seven .outer #thumbs .slide-three {
-    position: static;
+  .section-seven .outer ul li:nth-child(4) {
+    display: none;
     transform: translate(0, 0);
   }
 }
-.section-seven .outer #thumbs .slide-four {
+.section-seven .outer ul li:nth-child(5) {
+  background: url(../image/slide-5.png) top center;
+  width: 80px;
+  height: 80px;
   position: absolute;
-  transform: translate(-118px, -95px);
+  transform: translate(898px, -16px);
 }
-@media only screen and (max-width: 1024px) {
-  .section-seven .outer #thumbs .slide-four {
-    transform: translate(-90px, -81px);
+@media only screen and (max-width: 1080px) {
+  .section-seven .outer ul li:nth-child(5) {
+    transform: translate(790px, -16px);
   }
 }
 @media only screen and (max-width: 979px) {
-  .section-seven .outer #thumbs .slide-four {
-    transform: translate(-67px, -71px);
+  .section-seven .outer ul li:nth-child(5) {
+    transform: translate(590px, -4px);
   }
 }
-@media only screen and (max-width: 639px) {
-  .section-seven .outer #thumbs .slide-four {
-    position: static;
+@media only screen and (max-width: 767px) {
+  .section-seven .outer ul li:nth-child(5) {
+    display: none;
     transform: translate(0, 0);
   }
 }
-.section-seven .outer #thumbs .slide-five {
-  position: absolute;
-  transform: translate(-259px, -194px);
-}
-@media only screen and (max-width: 1024px) {
-  .section-seven .outer #thumbs .slide-five {
-    transform: translate(-216px, -195px);
-  }
-}
-@media only screen and (max-width: 979px) {
-  .section-seven .outer #thumbs .slide-five {
-    transform: translate(-160px, -179px);
-  }
-}
-@media only screen and (max-width: 639px) {
-  .section-seven .outer #thumbs .slide-five {
-    position: static;
-    transform: translate(0, 0);
-  }
-}
-.section-seven .outer #thumbs .owl-nav {
+.section-seven .outer ul li button {
   display: none;
 }
 
